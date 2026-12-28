@@ -6,7 +6,7 @@ La France et ses 35 000 communes dans un seul fichier HTML : population, économ
 
 ## L'utiliser
 
-1. Ouvrez [EoGIS-France.html](EoGIS-France.html) et cliquez sur le bouton de téléchargement (environ 5 Mo).
+1. **[Télécharger EoGIS-France.html](https://github.com/justeau/eogis-monitor-france/releases/latest/download/EoGIS-France.html)** (environ 5 Mo, dernière version).
 2. Double-cliquez sur le fichier.
 
 Rien à installer, aucun compte, aucune clé. Internet est nécessaire pour le fond de carte et les données en direct ; les chiffres de l'INSEE et les prix sont dans le fichier. Testé avec Chrome et Firefox.
