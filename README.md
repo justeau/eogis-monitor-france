@@ -6,6 +6,8 @@ La France et ses 35 000 communes dans un seul fichier HTML : population, économ
 
 ## L'utiliser
 
+**[Essayer en ligne](https://justeau.github.io/eogis-monitor-france/)**, ou garder le fichier sur votre ordinateur :
+
 1. **[Télécharger EoGIS-France.html](https://github.com/justeau/eogis-monitor-france/releases/latest/download/EoGIS-France.html)** (environ 5 Mo, dernière version).
 2. Double-cliquez sur le fichier.
 
@@ -26,7 +28,7 @@ Rien à installer, aucun compte, aucune clé. Internet est nécessaire pour le f
 
 ## Vie privée
 
-Aucun serveur EoGIS, aucun suivi. Vos réglages restent dans votre navigateur. La page interroge directement les services publics, qui voient donc votre adresse IP, comme pour tout site. Les entreprises apparaissent en nombres ; un site classé n'est nommé que si sa raison sociale ressemble à celle d'une société.
+Aucun serveur EoGIS, aucun suivi. La version en ligne est un simple fichier hébergé par GitHub Pages. Vos réglages restent dans votre navigateur. La page interroge directement les services publics, qui voient donc votre adresse IP, comme pour tout site. Les entreprises apparaissent en nombres ; un site classé n'est nommé que si sa raison sociale ressemble à celle d'une société.
 
 ## Limites à connaître
 
