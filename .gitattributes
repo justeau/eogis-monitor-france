@@ -1,0 +1,5 @@
+# Fichiers produits ou tiers : hors statistiques de langages et comparaisons
+EoGIS-France.html linguist-generated=true -diff
+src/vendor/** linguist-vendored=true
+*.png binary
+*.woff2 binary
