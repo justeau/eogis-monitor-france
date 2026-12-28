@@ -1,62 +1,64 @@
 # EoGIS France
 
-La France et ses 35 000 communes dans un seul fichier HTML : population, économie, risques, eau, énergie, transports, services et paysage, avec les cartes et photos anciennes.
+[Français](README.fr.md)
 
-![La Grande-Motte vue du ciel entre 1950 et 1965, avant la construction de la ville](docs/remonter-le-temps.png)
+France and its 35,000 communes (municipalities) in a single HTML file: population, economy, risks, water, energy, transport, services and landscape, with historical maps and aerial photos. The app itself is in French.
 
-## L'utiliser
+![La Grande-Motte from the air between 1950 and 1965, before the town was built](docs/time-travel.png)
 
-**[Essayer en ligne](https://justeau.github.io/eogis-monitor-france/)**, ou garder le fichier sur votre ordinateur :
+## Use it
 
-1. **[Télécharger EoGIS-France.html](https://github.com/justeau/eogis-monitor-france/releases/latest/download/EoGIS-France.html)** (environ 5 Mo, dernière version).
-2. Double-cliquez sur le fichier.
+**[Try it online](https://justeau.github.io/eogis-monitor-france/)**, or keep it on your computer:
 
-Rien à installer, aucun compte, aucune clé. Internet est nécessaire pour le fond de carte et les données en direct ; les chiffres de l'INSEE et les prix sont dans le fichier. Testé avec Chrome et Firefox.
+1. **[Download EoGIS-France.html](https://github.com/justeau/eogis-monitor-france/releases/latest/download/EoGIS-France.html)** (about 5 MB, latest version).
+2. Double-click it.
 
-## Ce qu'il fait
+There is nothing to install, no account and no key. An internet connection is needed for the base map and live data; INSEE figures and house prices are inside the file. Tested in Chrome and Firefox.
 
-- **Deux niveaux :** la France entière, ou une commune, comparée à son département et à la France.
-- **Huit thèmes**, plus un aperçu et « Ma vue », où l'on mélange les couches de son choix.
-- **Remonter le temps :** onze époques, de la carte de Cassini aux photos récentes.
-- **Recherche (`Ctrl K`) :** commune, code postal, département, gare, aéroport, thème.
-- **Outils :** légende, distances, surfaces, repères, textes et dessins, export et import GeoJSON.
-- **Thèmes clair et sombre**, couleur au choix.
+## What it does
 
-![Thème Énergie : production électrique par région, centrales nucléaires et lignes à très haute tension](docs/energie.png)
+- **Two levels:** the whole of France, or one commune compared with its department and the country.
+- **Eight topics**, plus an overview and "Ma vue", where you mix the layers of your choice.
+- **Time travel:** eleven eras, from the 18th-century Cassini map to recent photos.
+- **Search (`Ctrl K`):** commune, postcode, department, station, airport, topic.
+- **Map tools:** legend, distances, areas, markers, text and drawings, with GeoJSON export and import.
+- **Light and dark themes**, main colour of your choice.
 
-![Thème Risques en mode sombre : zones inondables à Orléans](docs/risques.png)
+![Energy topic: electricity production by region, nuclear plants and very high voltage lines](docs/energy.png)
 
-## Vie privée
+![Risks topic in the dark theme: flood zones in Orléans](docs/risks.png)
 
-Aucun serveur EoGIS, aucun suivi. La version en ligne est un simple fichier hébergé par GitHub Pages. Vos réglages restent dans votre navigateur. La page interroge directement les services publics, qui voient donc votre adresse IP, comme pour tout site. Les entreprises apparaissent en nombres ; un site classé n'est nommé que si sa raison sociale ressemble à celle d'une société.
+## Privacy
 
-## Limites à connaître
+There is no EoGIS server, tracking or analytics. The online version is a plain file hosted by GitHub Pages. Your settings stay in your browser. The page contacts the public services directly, so each of them sees your IP address, as with any website. Companies appear as counts; an industrial site is named only if its name looks like a company's.
 
-- **Ne pas s'en servir pour une décision de sécurité.** Pour un achat, l'état des risques officiel se demande sur Géorisques.
-- **Vigilance météo :** la copie ouverte est arrêtée depuis le 17 décembre 2026. La page le dit et renvoie vers Météo-France. Elle réapparaîtra si la copie reprend.
-- **Zones inondables :** cartographiées seulement dans les grands territoires à risque. Une absence de couleur ne prouve pas une absence de risque.
-- **Restrictions d'eau :** la carte montre le niveau le plus élevé du département ; la fiche de la commune donne ce qui la concerne.
-- **Outre-mer :** pas de gares, de prix de carburants ni de carte des argiles. Mayotte n'a pas les chiffres détaillés de l'INSEE. Certaines époques manquent.
-- **Électricité par région :** la source recharge ses régions une à une ; l'une d'elles peut manquer quelques minutes. La Corse et l'outre-mer n'y figurent pas.
-- **Prix immobiliers :** absents d'Alsace, de Moselle et de Mayotte, que la base nationale ne couvre pas ; affichés à partir de cinq ventes.
-- **Chômage :** au sens du recensement, plus élevé que le taux officiel trimestriel.
-- **Météo et air :** service gratuit limité en nombre de demandes par jour.
-- Un service public peut changer ou s'arrêter sans prévenir.
+## Limits to know
 
-## Voir aussi
+- **Do not use it for safety decisions.** For a purchase, get the official risk report from Géorisques.
+- **Weather warnings:** the open copy stopped on 17 December 2026. The page says so and links to Météo-France. Warnings will come back if the copy resumes.
+- **Flood zones:** mapped only in the main at-risk areas. No colour does not mean no risk.
+- **Water restrictions:** the map shows the highest level in the department; the commune page shows what applies there.
+- **Overseas:** no train stations, fuel prices or clay map. Mayotte has no detailed INSEE figures. Some eras are missing.
+- **Electricity by region:** the source reloads its regions one by one, so one can be missing for a few minutes. Corsica and overseas are not included.
+- **House prices:** none for Alsace, Moselle and Mayotte, which the national database does not cover; shown from five sales.
+- **Unemployment:** census definition, higher than the official quarterly rate.
+- **Weather and air:** free service with a daily request limit.
+- Public services can change or stop without notice.
 
-[EoGIS Monitor](https://github.com/justeau/eogis-monitor), la version monde, en anglais.
+## See also
 
-## Données et licences
+[EoGIS Monitor](https://github.com/justeau/eogis-monitor): the world version, in English.
 
-Le code est sous [licence MIT](LICENSE), qui **ne couvre pas les données**. Voir [CREDITS.md](CREDITS.md).
+## Data and licences
 
-## Le modifier
+The code is under the [MIT licence](LICENSE), which **does not cover the data**. See [CREDITS.md](CREDITS.md).
 
-La source est dans `src/`. Avec Node.js :
+## Change it
+
+The source is in `src/`. With Node.js installed, rebuild the single file with:
 
 ```bash
 node build.mjs
 ```
 
-Pour refaire les données intégrées, voir l'en-tête de `outils/preparer.py`.
+To refresh the built-in data, see the header of `scripts/prepare.py`.

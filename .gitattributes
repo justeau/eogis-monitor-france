@@ -1,8 +1,8 @@
-# Fichiers produits ou tiers : hors statistiques de langages et comparaisons
+# Built or third-party files: left out of language statistics and diffs
 EoGIS-France.html linguist-generated=true -diff
 src/vendor/** linguist-vendored=true
 *.png binary
 *.woff2 binary
-# Lignes longues mais écrites à la main : à compter comme du code
+# Long lines, but written by hand: count them as source code
 src/*.js linguist-generated=false
 src/*.css linguist-generated=false

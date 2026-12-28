@@ -1,4 +1,4 @@
-// ---------- Outils : échelle, coordonnées, grille, mesures et annotations (repris d’EoGIS Monitor) ----------
+// ---------- Tools: scale, coordinates, grid, measures and notes (from EoGIS Monitor) ----------
 const RAD = Math.PI / 180, EARTH = 6371.0088; // mean radius, km
 const INK = ['', '#d92b2b', '#ef7d00', '#e0b400', '#2f9e44', '#1c7ed6'];
 const N = { list: [], sel: null, tool: '', pts: [], cur: null, ink: '', open: false, wipe: false };

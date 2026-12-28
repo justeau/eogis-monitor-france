@@ -1,4 +1,4 @@
-// ---------- Petits outils communs ----------
+// ---------- Shared helpers ----------
 const $ = s => document.querySelector(s);
 function h(tag, props, ...kids) {
   const svg = ['svg', 'path', 'rect', 'line', 'polyline', 'circle'].includes(tag), n = svg ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
@@ -6,12 +6,12 @@ function h(tag, props, ...kids) {
   n.append(...kids.flat(9).filter(c => c != null && c !== false)); return n;
 }
 const MIN = 60e3, HOUR = 60 * MIN, DAY = 24 * HOUR;
-// Préfixe propre à cette page : ouverte en local, elle peut partager la mémoire du navigateur avec EoGIS Monitor.
+// Own prefix: opened from disk, this page can share browser storage with EoGIS Monitor.
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem('eogis-fr:' + k)); } catch { return null; } },
-  set(k, v) { try { localStorage.setItem('eogis-fr:' + k, JSON.stringify(v)); } catch { /* mémoire pleine ou refusée */ } },
+  set(k, v) { try { localStorage.setItem('eogis-fr:' + k, JSON.stringify(v)); } catch { /* storage full or refused */ } },
 };
-const num = (n, d = 0) => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d }).format(+(+n).toFixed(d) + 0); // + 0 : jamais « -0 »
+const num = (n, d = 0) => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d }).format(+(+n).toFixed(d) + 0); // + 0: never "-0"
 const signed = (n, d = 1) => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d, signDisplay: 'exceptZero' }).format(n);
 const date = (o, d) => new Intl.DateTimeFormat('fr-FR', o).format(d);
 const hm = d => date({ hour: '2-digit', minute: '2-digit' }, d), when = d => date({ day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }, d), dayF = d => date({ day: 'numeric', month: 'long', year: 'numeric' }, d);
@@ -26,9 +26,9 @@ const css = v => getComputedStyle(document.documentElement).getPropertyValue('--
 const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
 const mix = (a, b, t) => { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
 const plural = (n, a, b = a + 's') => `${num(n)} ${n >= 2 ? b : a}`;
-const LISTE = new Intl.ListFormat('fr-FR', { type: 'conjunction' });
+const LIST = new Intl.ListFormat('fr-FR', { type: 'conjunction' });
 
-// ---------- Textes utilisés par les outils ----------
+// ---------- Texts used by the map tools ----------
 const TXT = {
   tool: { measure: 'Mesurer', annotate: 'Annoter', names: { dist: 'Distance', surf: 'Surface', point: 'Repère', text: 'Texte', line: 'Ligne', area: 'Forme', free: 'Main levée' }, ink: 'Couleur', inkSel: 'Couleur de l’élément', inks: ['Couleur principale', 'Rouge', 'Orange', 'Jaune', 'Vert', 'Bleu'],
     list: 'Sur la carte', name: 'Nom', go: 'Montrer sur la carte', del: 'Supprimer', empty: 'Vos dessins restent dans ce navigateur.', export: 'Exporter', import: 'Importer', clear: 'Tout effacer', sure: 'Tout supprimer ?', undo: 'Annuler le point', finish: 'Terminer', cancel: 'Quitter',
@@ -36,9 +36,9 @@ const TXT = {
     hint: { dist: 'Cliquez au début de la ligne', surf: 'Cliquez sur le premier angle', point: 'Cliquez pour poser le repère', text: 'Cliquez à l’endroit du texte', line: 'Cliquez au début de la ligne', area: 'Cliquez sur le premier angle', free: 'Maintenez et glissez pour dessiner', more: 'Cliquez pour ajouter des points, double-cliquez pour finir' } },
   grat: 'Grille de coordonnées', info: 'Échelle et coordonnées', labels: 'Noms des lieux', mask: 'Commune en évidence',
 };
-const t = k => TXT[k] ?? (console.warn('[texte] absent :', k), k);
+const t = k => TXT[k] ?? (console.warn('[text] missing:', k), k);
 
-// ---------- Données intégrées ----------
+// ---------- Built-in data ----------
 if (!('DecompressionStream' in window)) { $('#wait').textContent = 'Votre navigateur est trop ancien pour ouvrir cette page. Mettez-le à jour, puis rouvrez le fichier.'; return; }
 const FR = await (async () => { const b = Uint8Array.from(atob($('#france').textContent), c => c.charCodeAt(0)); return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()); })();
 $('#france').remove();
@@ -52,26 +52,26 @@ function inRings(x, y, rings) { let c = false; for (const r of rings) for (let i
 const depAt = (x, y) => Object.values(DEP).find(d => x >= d.box[0] && x <= d.box[2] && y >= d.box[1] && y <= d.box[3] && inRings(x, y, d.g))?.code;
 const km = (a, b, c, d) => { const R = Math.PI / 180, s = Math.sin((d - b) * R / 2) ** 2 + Math.cos(b * R) * Math.cos(d * R) * Math.sin((c - a) * R / 2) ** 2; return 12742 * Math.asin(Math.sqrt(s)); };
 
-// ---------- Indicateurs : une valeur par commune, par département et pour la France ----------
-// a / b × m, additionnés avant la division ; ou md : une médiane, dont on ne peut faire qu'une moyenne pondérée.
+// ---------- Indicators: one value per commune, per department and for France ----------
+// a / b × m, summed before dividing; or md: a median, which can only be averaged with weights.
 const sumOf = (...k) => i => { let s = 0; for (const q of k) { const v = V[q][i]; if (v == null) return null; s += v; } return s; };
 const col = k => i => V[k][i];
 const IND = {
-  dens: { n: 'Densité', u: 'hab./km²', a: i => C.pop[i], b: i => C.surf[i] || null, m: 100, br: [15, 40, 100, 300, 1500], src: 'Populations légales, INSEE' },
-  evo: { n: 'Évolution de la population', u: '% par an', a: col('P22_POP'), b: col('P16_POP'), f: r => (r ** (1 / 6) - 1) * 100, d: 1, sg: 1, br: [-1, -.3, .3, 1, 2], dv: 1, src: 'Recensements 2016 et 2022, INSEE' },
+  density: { n: 'Densité', u: 'hab./km²', a: i => C.pop[i], b: i => C.surf[i] || null, m: 100, br: [15, 40, 100, 300, 1500], src: 'Populations légales, INSEE' },
+  popGrowth: { n: 'Évolution de la population', u: '% par an', a: col('P22_POP'), b: col('P16_POP'), f: r => (r ** (1 / 6) - 1) * 100, d: 1, sg: 1, br: [-1, -.3, .3, 1, 2], dv: 1, src: 'Recensements 2016 et 2022, INSEE' },
   age: { n: '60 ans et plus', u: '%', a: sumOf('P22_POP6074', 'P22_POP7589', 'P22_POP90P'), b: col('P22_POP'), m: 100, d: 1, br: [20, 25, 30, 36, 44], src: 'Recensement 2022, INSEE' },
-  jeune: { n: 'Moins de 15 ans', u: '%', a: col('P22_POP0014'), b: col('P22_POP'), m: 100, d: 1, br: [11, 14, 17, 19, 22], src: 'Recensement 2022, INSEE' },
-  prop: { n: 'Ménages propriétaires', u: '%', a: col('P22_RP_PROP'), b: col('P22_RP'), m: 100, d: 1, br: [45, 55, 65, 75, 85], src: 'Recensement 2022, INSEE' },
-  vac: { n: 'Logements vacants', u: '%', a: col('P22_LOGVAC'), b: col('P22_LOG'), m: 100, d: 1, br: [4, 6, 8, 11, 15], src: 'Recensement 2022, INSEE' },
-  resec: { n: 'Résidences secondaires', u: '%', a: col('P22_RSECOCC'), b: col('P22_LOG'), m: 100, d: 1, br: [2, 5, 10, 20, 40], src: 'Recensement 2022, INSEE' },
-  prix: { n: 'Prix des maisons', u: '€/m²', md: col('PXM'), br: [1000, 1500, 2200, 3000, 4500], src: 'Médiane des ventes, DVF, data.gouv.fr' },
-  prixa: { n: 'Prix des appartements', u: '€/m²', md: col('PXA'), br: [1500, 2200, 3000, 4000, 6000], src: 'Médiane des ventes, DVF, data.gouv.fr' },
-  chom: { n: 'Chômage', u: '%', a: col('P22_CHOM1564'), b: col('P22_ACT1564'), m: 100, d: 1, br: [5, 7, 9, 12, 16], src: 'Recensement 2022, INSEE' },
-  rev: { n: 'Niveau de vie médian', u: '€/an', md: col('MED21'), br: [19500, 21000, 22500, 24500, 28000], src: 'Filosofi 2021, INSEE' },
-  crea: { n: 'Entreprises créées', u: 'pour 1 000 hab.', a: col('ENCTOT25'), b: col('P22_POP'), m: 1000, d: 1, br: [5, 9, 13, 18, 25], src: 'Créations 2025, INSEE' },
-  emp: { n: 'Emplois sur place', u: 'pour 100 actifs occupés', a: col('P22_EMPLT'), b: col('P22_ACTOCC15P'), m: 100, br: [20, 40, 70, 100, 150], src: 'Recensement 2022, INSEE' },
-  voit: { n: 'Trajets au travail en voiture', u: '%', a: col('P22_ACTOCC15P_VOITURE'), b: col('P22_ACTOCC15P'), m: 100, d: 1, br: [50, 65, 75, 83, 90], src: 'Recensement 2022, INSEE' },
-  med: { n: 'Médecins généralistes', u: 'pour 10 000 hab.', a: col('BPE_2024_D265'), b: col('P22_POP'), m: 1e4, d: 1, br: [1, 5, 8, 11, 16], src: 'Équipements 2024, INSEE' },
+  young: { n: 'Moins de 15 ans', u: '%', a: col('P22_POP0014'), b: col('P22_POP'), m: 100, d: 1, br: [11, 14, 17, 19, 22], src: 'Recensement 2022, INSEE' },
+  owners: { n: 'Ménages propriétaires', u: '%', a: col('P22_RP_PROP'), b: col('P22_RP'), m: 100, d: 1, br: [45, 55, 65, 75, 85], src: 'Recensement 2022, INSEE' },
+  vacant: { n: 'Logements vacants', u: '%', a: col('P22_LOGVAC'), b: col('P22_LOG'), m: 100, d: 1, br: [4, 6, 8, 11, 15], src: 'Recensement 2022, INSEE' },
+  secondHomes: { n: 'Résidences secondaires', u: '%', a: col('P22_RSECOCC'), b: col('P22_LOG'), m: 100, d: 1, br: [2, 5, 10, 20, 40], src: 'Recensement 2022, INSEE' },
+  housePrice: { n: 'Prix des maisons', u: '€/m²', md: col('PXM'), br: [1000, 1500, 2200, 3000, 4500], src: 'Médiane des ventes, DVF, data.gouv.fr' },
+  flatPrice: { n: 'Prix des appartements', u: '€/m²', md: col('PXA'), br: [1500, 2200, 3000, 4000, 6000], src: 'Médiane des ventes, DVF, data.gouv.fr' },
+  jobless: { n: 'Chômage', u: '%', a: col('P22_CHOM1564'), b: col('P22_ACT1564'), m: 100, d: 1, br: [5, 7, 9, 12, 16], src: 'Recensement 2022, INSEE' },
+  income: { n: 'Niveau de vie médian', u: '€/an', md: col('MED21'), br: [19500, 21000, 22500, 24500, 28000], src: 'Filosofi 2021, INSEE' },
+  newFirms: { n: 'Entreprises créées', u: 'pour 1 000 hab.', a: col('ENCTOT25'), b: col('P22_POP'), m: 1000, d: 1, br: [5, 9, 13, 18, 25], src: 'Créations 2025, INSEE' },
+  jobs: { n: 'Emplois sur place', u: 'pour 100 actifs occupés', a: col('P22_EMPLT'), b: col('P22_ACTOCC15P'), m: 100, br: [20, 40, 70, 100, 150], src: 'Recensement 2022, INSEE' },
+  carWork: { n: 'Trajets au travail en voiture', u: '%', a: col('P22_ACTOCC15P_VOITURE'), b: col('P22_ACTOCC15P'), m: 100, d: 1, br: [50, 65, 75, 83, 90], src: 'Recensement 2022, INSEE' },
+  doctors: { n: 'Médecins généralistes', u: 'pour 10 000 hab.', a: col('BPE_2024_D265'), b: col('P22_POP'), m: 1e4, d: 1, br: [1, 5, 8, 11, 16], src: 'Équipements 2024, INSEE' },
 };
 for (const q of Object.values(IND)) {
   q.v = i => { if (q.md) return q.md(i); const a = q.a(i), b = q.b(i); if (a == null || !b) return null; const r = a / b; return q.f ? q.f(r) : r * q.m; };

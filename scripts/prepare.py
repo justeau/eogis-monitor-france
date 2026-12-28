@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Prépare src/vendor/france.json, les données intégrées à la page.
-Usage : python3 -I outils/preparer.py dossier_complet.csv infra.json dossier_de_cache
-Le premier fichier est le « Dossier complet » de l'INSEE, le second vient d'EoGIS Monitor."""
+"""Prepares src/vendor/france.json, the data built into the page.
+Usage: python3 -I scripts/prepare.py dossier_complet.csv infra.json cache_folder
+The first file is INSEE's "Dossier complet", the second comes from EoGIS Monitor."""
 import csv, json, os, sys, urllib.request
 CSV, INFRA, CACHE = sys.argv[1:4]
 os.makedirs(CACHE, exist_ok=True)
@@ -40,14 +40,14 @@ D = {c: [None] * len(com) for c in COLS}
 with open(CSV, encoding='utf-8-sig', newline='') as f:
     r = csv.reader(f, delimiter=';'); H = {h: i for i, h in enumerate(next(r))}
     lost = [c for c in COLS if c not in H]
-    if lost: sys.exit('Colonnes absentes du fichier INSEE : ' + ' '.join(lost))
+    if lost: sys.exit('Columns missing from the INSEE file: ' + ' '.join(lost))
     seen, out = 0, []
     for l in r:
         i = idx.get(l[0])
         if i is None: out.append(l[0]); continue
         seen += 1
         for c in COLS: D[c][i] = val(l[H[c]], c in DEC)
-print('INSEE :', seen, 'communes reliées,', len(out), 'lignes sans commune actuelle', out[:6])
+print('INSEE:', seen, 'communes matched,', len(out), 'rows without a current commune', out[:6])
 
 price = {k: [None] * len(com) for k in ('PXM', 'PXA', 'NVM', 'NVA')}
 with open(path('prix.csv'), encoding='utf-8-sig', newline='') as f:
@@ -59,8 +59,8 @@ with open(path('prix.csv'), encoding='utf-8-sig', newline='') as f:
         for a, b in (('M', 'maison'), ('A', 'appartement')):
             nb = val(l[f'nb_ventes_whole_{b}'] or '0')
             price['NV' + a][i] = nb
-            if nb and nb >= 5: price['PX' + a][i] = val(l[f'med_prix_m2_whole_{b}'])   # moins de 5 ventes : trop peu pour une médiane
-print('Prix :', n, 'communes')
+            if nb and nb >= 5: price['PX' + a][i] = val(l[f'med_prix_m2_whole_{b}'])   # fewer than 5 sales: too few for a median
+print('Prices:', n, 'communes')
 D.update(price)
 arr = lambda L: ','.join('' if v is None else '%g' % v if isinstance(v, float) else str(v) for v in L)
 
@@ -99,16 +99,16 @@ for cl, lines in enumerate(inf['grid']):
             x += p[i]; y += p[i + 1]; cur.append((x / 50, y / 50))
         if any(-5.3 < a < 9.8 and 41.2 < b < 51.3 for a, b in cur) and any(dep_at(a, b) for a, b in cur): grid.append([cl, [[round(a, 2), round(b, 2)] for a, b in cur]])
 g = [s for s in load('gares.json') if s.get('position_geographique')]
-gares = [[s['nom'], round(s['position_geographique']['lon'], 4), round(s['position_geographique']['lat'], 4), s.get('segment_drg') or ''] for s in g]
+stations = [[s['nom'], round(s['position_geographique']['lon'], 4), round(s['position_geographique']['lat'], 4), s.get('segment_drg') or ''] for s in g]
 
 out = {
   'n': '|'.join(c['nom'] for c in com), 'c': '|'.join(c['code'] for c in com), 'cp': '|'.join(' '.join(c.get('codesPostaux') or []) for c in com),
   'd': '|'.join(c['codeDepartement'] for c in com), 'x': arr([round(c['centre']['coordinates'][0] * 1e4) for c in com]), 'y': arr([round(c['centre']['coordinates'][1] * 1e4) for c in com]),
   'pop': arr([c.get('population') for c in com]), 'surf': arr([round(c.get('surface') or 0) for c in com]),
   'v': {k: arr(v) for k, v in D.items()}, 'dep': dep, 'reg': {r['code']: r['nom'] for r in load('regions.json')},
-  'gare': gares, 'air': air, 'grid': grid,
+  'station': stations, 'air': air, 'grid': grid,
 }
 s = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'vendor', 'france.json'), 'w', encoding='utf-8').write(s)
-print(len(com), 'communes,', len(gares), 'gares,', len(air), 'aéroports,', len(grid), 'lignes,', round(len(s.encode()) / 1e6, 2), 'Mo')
+print(len(com), 'communes,', len(stations), 'stations,', len(air), 'airports,', len(grid), 'lines,', round(len(s.encode()) / 1e6, 2), 'MB')
 print([(k, round(sum(v is None for v in D[k]) / len(com) * 100)) for k in D if sum(v is None for v in D[k]) > len(com) * .03])
