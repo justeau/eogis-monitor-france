@@ -13,7 +13,9 @@ France and its 35,000 communes (municipalities) in a single HTML file: populatio
 1. **[Download EoGIS-France.html](https://github.com/justeau/eogis-monitor-france/releases/latest/download/EoGIS-France.html)** (about 5 MB, latest version).
 2. Double-click it.
 
-There is nothing to install, no account and no key. An internet connection is needed for the base map and live data; INSEE figures and house prices are inside the file. Tested in Chrome and Firefox.
+**On a phone:** open the online version in Chrome, then choose *Add to Home screen* and *Install* in the menu. It then opens like an app, without the browser bar, and updates itself.
+
+There is nothing you have to install, no account and no key. An internet connection is needed for the base map and live data; INSEE figures and house prices are inside the file. Tested in Chrome and Firefox.
 
 ## What it does
 

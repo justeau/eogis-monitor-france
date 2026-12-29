@@ -13,7 +13,9 @@ La France et ses 35 000 communes dans un seul fichier HTML : population, économ
 1. **[Télécharger EoGIS-France.html](https://github.com/justeau/eogis-monitor-france/releases/latest/download/EoGIS-France.html)** (environ 5 Mo, dernière version).
 2. Double-cliquez sur le fichier.
 
-Rien à installer, aucun compte, aucune clé. Internet est nécessaire pour le fond de carte et les données en direct ; les chiffres de l'INSEE et les prix sont dans le fichier. Testé avec Chrome et Firefox.
+**Sur un téléphone :** ouvrez la version en ligne dans Chrome, puis choisissez *Ajouter à l'écran d'accueil* et *Installer* dans le menu. EoGIS France s'ouvre alors comme une application, sans la barre du navigateur, et se met à jour tout seul.
+
+Aucune installation obligatoire, aucun compte, aucune clé. Internet est nécessaire pour le fond de carte et les données en direct ; les chiffres de l'INSEE et les prix sont dans le fichier. Testé avec Chrome et Firefox.
 
 ## Ce qu'il fait
 

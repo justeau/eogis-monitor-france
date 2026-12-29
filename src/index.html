@@ -3,9 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; child-src blob:; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://www.georisques.gouv.fr https://data.geopf.fr; connect-src blob: data: https://data.geopf.fr https://openmaptiles.data.gouv.fr https://tiles.openfreemap.org https://geo.api.gouv.fr https://georisques.gouv.fr https://www.georisques.gouv.fr https://hubeau.eaufrance.fr https://api.vigieau.beta.gouv.fr https://api.franceseisme.fr https://odre.opendatasoft.com https://public.opendatasoft.com https://data.economie.gouv.fr https://data.education.gouv.fr https://api-lannuaire.service-public.fr https://data.ademe.fr https://api.open-meteo.com https://air-quality-api.open-meteo.com https://overpass-api.de https://overpass.openstreetmap.fr https://overpass.kumi.systems; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob: 'self'; manifest-src 'self'; child-src blob:; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://www.georisques.gouv.fr https://data.geopf.fr; connect-src blob: data: https://data.geopf.fr https://openmaptiles.data.gouv.fr https://tiles.openfreemap.org https://geo.api.gouv.fr https://georisques.gouv.fr https://www.georisques.gouv.fr https://hubeau.eaufrance.fr https://api.vigieau.beta.gouv.fr https://api.franceseisme.fr https://odre.opendatasoft.com https://public.opendatasoft.com https://data.economie.gouv.fr https://data.education.gouv.fr https://api-lannuaire.service-public.fr https://data.ademe.fr https://api.open-meteo.com https://air-quality-api.open-meteo.com https://overpass-api.de https://overpass.openstreetmap.fr https://overpass.kumi.systems; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>EoGIS France</title>
+<meta name="theme-color" content="#0f1b22">
+<script>
+// Online only: makes the page installable as an app. The downloaded file does without it.
+if (/^https?:$/.test(location.protocol)) {
+  for (const [rel, href] of [['manifest', 'manifest.webmanifest'], ['apple-touch-icon', 'icons/apple-180.png']]) document.head.append(Object.assign(document.createElement('link'), { rel, href }));
+  addEventListener('load', () => navigator.serviceWorker?.register('sw.js').catch(() => {}));
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='84 86 341 341'%3E%3Cg fill='%23e6b91e'%3E%3Cpath d='M254.500 94 386 169.500 254.500 245 123 169.500z'/%3E%3C/g%3E%3Cpath fill='%2390c226' d='M111 185v147l121-73.500zM265.500 276v143l122-71z'/%3E%3Cpath fill='%2354a021' d='M398 185v147l-121-73.500zM243.500 276v143l-122-71z'/%3E%3C/svg%3E">
 <style>/*VENDOR_CSS*/</style>
 <style>/*APP_CSS*/</style>
