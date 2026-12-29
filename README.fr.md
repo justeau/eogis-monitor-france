@@ -60,7 +60,7 @@ Le code est sous [licence MIT](LICENSE), qui **ne couvre pas les données**. Voi
 La source est dans `src/`, avec un code et des commentaires en anglais. Avec Node.js :
 
 ```bash
-node build.mjs
+npm run build
 ```
 
-Pour refaire les données intégrées, voir l'en-tête de `scripts/prepare.py`.
+[docs/GUIDE.md](docs/GUIDE.md) (en anglais) explique l'organisation du code, comment ajouter un indicateur, une image ou un service public, et comment refaire les données intégrées.

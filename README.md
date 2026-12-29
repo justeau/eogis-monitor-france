@@ -60,7 +60,7 @@ The code is under the [MIT licence](LICENSE), which **does not cover the data**.
 The source is in `src/`. With Node.js installed, rebuild the single file with:
 
 ```bash
-node build.mjs
+npm run build
 ```
 
-To refresh the built-in data, see the header of `scripts/prepare.py`.
+[docs/GUIDE.md](docs/GUIDE.md) explains how the code is organised and how to add an indicator, an image or a public service, and refresh the built-in data.
